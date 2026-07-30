@@ -799,18 +799,7 @@ def cb_admin_actions(call):
         admin_state[user_id] = {"action": ACTION_ADD_ITEM_NAME, "data": {}}
         bot.send_message(call.message.chat.id, "✏️ Send the <b>item name</b>:")
 
-    elif action == "admin_remove_item":
-    items = get_active_store_items()
-    if not items:
-        bot.send_message(call.message.chat.id, "There are no active store items to remove.")
-    else:
-        listing = "\n".join(f"• ID {i[0]} — {i[1]} ({i[2]} credits)" for i in items)
-        admin_state[user_id] = {"action": ACTION_REMOVE_ITEM_ID, "data": {}}
-        bot.send_message(
-            call.message.chat.id,
-            f"🗑️ <b>Current Store Items</b>\n\n{listing}\n\nSend the <b>Item ID</b> to remove:",
-        )
-        
+    
     elif action == "admin_add_task":
         admin_state[user_id] = {"action": ACTION_ADD_TASK_NAME, "data": {}}
         bot.send_message(call.message.chat.id, "✏️ Send the <b>task name</b> (e.g. \"Join Announcements\"):")
@@ -819,6 +808,17 @@ def cb_admin_actions(call):
         tasks = get_active_tasks()
         if not tasks:
             bot.send_message(call.message.chat.id, "There are no active tasks to remove.")
+            elif action == "admin_remove_item":
+        items = get_active_store_items()
+        if not items:
+            bot.send_message(call.message.chat.id, "There are no active store items to remove.")
+        else:
+            listing = "\n".join(f"• ID {i[0]} — {i[1]} ({i[2]} credits)" for i in items)
+            admin_state[user_id] = {"action": ACTION_REMOVE_ITEM_ID, "data": {}}
+            bot.send_message(
+                call.message.chat.id,
+                f"🗑️ <b>Current Store Items</b>\n\n{listing}\n\nSend the <b>Item ID</b> to remove:",
+        )
         else:
             listing = "\n".join(f"• ID {t[0]} — {t[1]}" for t in tasks)
             admin_state[user_id] = {"action": ACTION_REMOVE_TASK_ID, "data": {}}
